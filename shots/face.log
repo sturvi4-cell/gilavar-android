@@ -1,0 +1,189 @@
+--------- beginning of system
+01-01 11:09:37.183   532   895 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10108; state: DISABLED
+01-01 11:09:37.184   532   895 W ActivityTaskManager: callingPackage for (uid=2000, pid=2222) has no WPC
+01-01 11:09:37.184   532   895 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10108; state: DISABLED
+01-01 11:09:37.185   532   895 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10108; state: ENABLED
+01-01 11:09:37.187   532   895 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10108; state: DISABLED
+01-01 11:09:37.187   532   895 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10108; state: DISABLED
+01-01 11:09:37.187   532   895 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10108; state: ENABLED
+01-01 11:09:37.188   532   895 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10108; state: ENABLED
+01-01 11:09:37.189   532   895 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=az.gilavar.app/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-01 11:09:37.191   532   554 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10108; state: DISABLED
+01-01 11:09:37.191   532   564 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10108; state: ENABLED
+01-01 11:09:37.192   532   611 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10108; state: ENABLED
+--------- beginning of main
+01-01 11:09:37.196   350   350 D Zygote  : Forked child process 2225
+01-01 11:09:37.197   532   564 I ActivityManager: Start proc 2225:az.gilavar.app/u0a108 for next-top-activity {az.gilavar.app/az.gilavar.app.MainActivity}
+01-01 11:09:37.207   415   415 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+01-01 11:09:37.236  2225  2225 I az.gilavar.app: Late-enabling -Xcheck:jni
+01-01 11:09:37.248  2225  2225 I az.gilavar.app: Using CollectorTypeCC GC.
+01-01 11:09:37.249  2225  2225 W az.gilavar.app: Unexpected CPU variant for x86: x86_64.
+01-01 11:09:37.249  2225  2225 W az.gilavar.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-01 11:09:37.251   425   444 I adbd    : jdwp connection from 2225
+01-01 11:09:37.258   532   597 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10108; state: DISABLED
+01-01 11:09:37.258   532   597 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10108; state: DISABLED
+01-01 11:09:37.261   532   550 V GameManagerService: Game power mode ON (process state was changed to foreground)
+01-01 11:09:37.283  2225  2225 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10108; state: ENABLED
+01-01 11:09:37.283  2225  2225 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10108; state: ENABLED
+01-01 11:09:37.286   532   597 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10108; state: ENABLED
+01-01 11:09:37.288  2225  2225 W ziparchive: Unable to open '/data/app/~~sKVTxpZjproYR3q8zJtbvQ==/az.gilavar.app-DG37U9fdDSVnkXR0fFxZCg==/base.dm': No such file or directory
+01-01 11:09:37.288  2225  2225 W ziparchive: Unable to open '/data/app/~~sKVTxpZjproYR3q8zJtbvQ==/az.gilavar.app-DG37U9fdDSVnkXR0fFxZCg==/base.dm': No such file or directory
+01-01 11:09:37.314  2225  2225 D nativeloader: Configuring clns-6 for other apk /data/app/~~sKVTxpZjproYR3q8zJtbvQ==/az.gilavar.app-DG37U9fdDSVnkXR0fFxZCg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~sKVTxpZjproYR3q8zJtbvQ==/az.gilavar.app-DG37U9fdDSVnkXR0fFxZCg==/lib/x86_64:/data/app/~~sKVTxpZjproYR3q8zJtbvQ==/az.gilavar.app-DG37U9fdDSVnkXR0fFxZCg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/az.gilavar.app
+01-01 11:09:37.319  2225  2225 V GraphicsEnvironment: Currently set values for:
+01-01 11:09:37.319  2225  2225 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+01-01 11:09:37.319  2225  2225 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+01-01 11:09:37.319  2225  2225 V GraphicsEnvironment: ANGLE GameManagerService for az.gilavar.app: false
+01-01 11:09:37.319  2225  2225 V GraphicsEnvironment: az.gilavar.app is not listed in per-application setting
+01-01 11:09:37.319  2225  2225 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-01 11:09:37.322   532   597 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10108. pid: 2225
+01-01 11:09:37.327  2225  2245 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-01 11:09:37.328  2225  2245 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-01 11:09:37.329  2225  2245 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-01 11:09:37.354  2225  2225 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10108; state: ENABLED
+01-01 11:09:37.367  2225  2225 I Filament: FEngine (64 bits) created at 0x73eb385fd070 (threading is enabled)
+01-01 11:09:37.368  2225  2248 I Filament: FEngine resolved backend: OpenGL
+01-01 11:09:37.391  2225  2248 I Filament: [Google (Mesa)], [Android Emulator OpenGL ES Translator (llvmpipe (LLVM 22.1.2, 256 bits))], [OpenGL ES 3.1 (4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1)], [OpenGL ES GLSL ES 3.10]
+01-01 11:09:37.392  2225  2248 I Filament: Feature level: 1
+01-01 11:09:37.392  2225  2248 I Filament: Active workarounds: 
+01-01 11:09:37.392  2225  2248 I Filament: rebind_buffer_after_deletion
+01-01 11:09:37.392  2225  2248 I Filament: disable_framebuffer_fetch_extension
+01-01 11:09:37.392  2225  2248 I Filament: disable_es2_srgb_ext
+01-01 11:09:37.392  2225  2225 I Filament: Backend feature level: 1
+01-01 11:09:37.392  2225  2225 I Filament: FEngine feature level: 1
+01-01 11:09:37.402  2225  2225 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10108; state: DISABLED
+01-01 11:09:37.403  2225  2225 W OpenGLRenderer: Unknown dataspace 0
+01-01 11:09:37.405   532   597 W WindowManager: Failed looking up window session=Session{9ad7ab2 2225:u0a10108} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.updateRequestedVisibleTypes:690 android.view.IWindowSession$Stub.onTransact:1034 
+01-01 11:09:37.411   532   597 D CoreBackPreview: Window{db09fb9 u0 az.gilavar.app/az.gilavar.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@674e35f, mPriority=0, mIsAnimationCallback=false}
+01-01 11:09:37.423  2225  2243 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+01-01 11:09:37.423  2225  2243 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-01 11:09:37.448   154   154 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-01 11:09:37.448  2225  2243 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+01-01 11:09:37.661     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-01 11:09:37.459  2225  2243 E OpenGLRenderer: Unable to match the desired swap behavior.
+01-01 11:09:37.491   532   549 W ziparchive: Unable to open '/data/app/~~sKVTxpZjproYR3q8zJtbvQ==/az.gilavar.app-DG37U9fdDSVnkXR0fFxZCg==/base.dm': No such file or directory
+01-01 11:09:37.492   532   549 I ActivityTaskManager: Displayed az.gilavar.app/.MainActivity for user 0: +306ms
+01-01 11:09:37.519   532  1950 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10108; state: ENABLED
+01-01 11:09:37.519   532  1950 I ImeTracker: az.gilavar.app:a85c9208: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-01 11:09:37.519   532  1950 I ImeTracker: az.gilavar.app:a85c9208: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 11:09:37.749     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2258 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:38.152  2225  2225 I Gilavar : ready 0.8 s, 289420 triangles, 42 draws
+01-01 11:09:38.164  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:38.661  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:39.175  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:39.775     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2261 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:39.692  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:40.209  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:40.726  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:41.106   532  1516 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-01 11:09:41.242  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:41.804     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2264 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:41.759  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:42.275  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:42.792  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:43.309  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:43.830     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2267 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:43.825  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:44.345  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:44.859  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:45.376  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:45.864     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2270 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:45.892  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:46.409  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:46.927  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:47.447  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:47.938     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2273 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:47.966  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:48.477  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:48.908   532  2085 D WifiNl80211Manager: Scan result ready event
+01-01 11:09:48.908   532  2085 D WifiNative: Scan result ready event
+01-01 11:09:48.993  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:49.511  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:50.018     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2276 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:50.026  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:50.546  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:51.061  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:51.576  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:52.096     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2279 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:52.033  2225  2234 I az.gilavar.app: Background young concurrent copying GC freed 42627(2479KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2591KB/5183KB, paused 12.526ms,7us total 33.968ms
+01-01 11:09:52.094  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:52.610  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:53.128  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:53.642  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:54.189     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2282 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:54.163  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:54.675  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:55.194  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:55.620     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+01-01 11:09:55.715  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:56.262     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2285 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:09:56.227  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:56.745  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:09:58.342     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2288 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:00.439     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2291 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:02.569     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2294 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:04.624     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2297 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:06.698     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2300 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:08.782     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2303 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:08.672  2225  2243 D EGL_emulation: app_time_stats: avg=748.89ms min=1.85ms max=30514.29ms count=41
+01-01 11:10:08.678  2225  2225 I Choreographer: Skipped 705 frames!  The application may be doing too much work on its main thread.
+01-01 11:10:08.706  2225  2254 I OpenGLRenderer: Davey! duration=11916ms; Flags=0, FrameTimelineVsyncId=48899, IntendedVsync=191839328788, Vsync=191889328786, InputEventId=0, HandleInputStart=191903204366, AnimationStart=191903207070, PerformTraversalsStart=191990015960, DrawStart=191995594756, FrameDeadline=191855995454, FrameInterval=191903183945, FrameStartTime=16666666, SyncQueued=192004292947, SyncStart=192004875602, IssueDrawCommandsStart=192004930954, SwapBuffers=203749778384, FrameCompleted=203756172201, DequeueBufferDuration=2694, QueueBufferDuration=222241, GpuCompleted=203756172201, SwapBuffersCompleted=203754065468, DisplayPresentTime=14355421383884861, CommandSubmissionCompleted=203749778384, 
+01-01 11:10:08.724  2225  2225 D Gilavar : fps 0.1 cpu 44.65 gpu 0.00
+01-01 11:10:08.922  2225  2239 I OpenGLRenderer: Davey! duration=11900ms; Flags=0, FrameTimelineVsyncId=48914, IntendedVsync=192005995448, Vsync=203755994978, InputEventId=0, HandleInputStart=203761061479, AnimationStart=203761064804, PerformTraversalsStart=203810032650, DrawStart=203811099655, FrameDeadline=203805994976, FrameInterval=203760677479, FrameStartTime=16666666, SyncQueued=203815019708, SyncStart=203815161238, IssueDrawCommandsStart=203815214307, SwapBuffers=203903000043, FrameCompleted=203906773007, DequeueBufferDuration=3405, QueueBufferDuration=135801, GpuCompleted=203906712968, SwapBuffersCompleted=203906773007, DisplayPresentTime=13511060882325605, CommandSubmissionCompleted=203903000043, 
+01-01 11:10:09.193  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:10:09.716  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:10:10.851     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2306 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:12.919     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2309 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:15.009     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2312 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:17.104     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2315 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:19.193     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2318 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:20.605  2225  2243 D EGL_emulation: app_time_stats: avg=3968.48ms min=6.36ms max=11781.00ms count=3
+01-01 11:10:20.608  2225  2225 I Choreographer: Skipped 653 frames!  The application may be doing too much work on its main thread.
+01-01 11:10:20.612  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:10:20.652  2225  2248 D EGL_emulation: app_time_stats: avg=11954.31ms min=11923.88ms max=11984.75ms count=2
+01-01 11:10:20.660  2225  2239 I OpenGLRenderer: Davey! duration=11413ms; Flags=0, FrameTimelineVsyncId=49127, IntendedVsync=204272661624, Vsync=204272661624, InputEventId=0, HandleInputStart=204273238574, AnimationStart=204273241228, PerformTraversalsStart=204275068592, DrawStart=204276241144, FrameDeadline=204289328290, FrameInterval=204273216902, FrameStartTime=16666666, SyncQueued=204278986682, SyncStart=204283650700, IssueDrawCommandsStart=204283694345, SwapBuffers=215680703101, FrameCompleted=215691023717, DequeueBufferDuration=6730, QueueBufferDuration=179176, GpuCompleted=215691023717, SwapBuffersCompleted=215690309160, DisplayPresentTime=9007645939138624, CommandSubmissionCompleted=215680703101, 
+01-01 11:10:21.284     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2321 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:21.126  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:10:21.647  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:10:23.376     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2324 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:25.469     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2327 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:27.571     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2330 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:29.660     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2333 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:31.746     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2336 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:32.196  2225  2243 D EGL_emulation: app_time_stats: avg=3847.69ms min=7.82ms max=11524.24ms count=3
+01-01 11:10:32.196  2225  2225 I Choreographer: Skipped 632 frames!  The application may be doing too much work on its main thread.
+01-01 11:10:32.200  2225  2225 D Gilavar : fps 0.0 cpu 0.00 gpu 0.00
+01-01 11:10:32.213  2225  2239 I OpenGLRenderer: Davey! duration=11078ms; Flags=0, FrameTimelineVsyncId=49552, IntendedVsync=216205994480, Vsync=216205994480, InputEventId=0, HandleInputStart=216207341602, AnimationStart=216207344446, PerformTraversalsStart=216208996961, DrawStart=216209987302, FrameDeadline=216222661146, FrameInterval=216207327821, FrameStartTime=16666666, SyncQueued=216210493954, SyncStart=216210563458, IssueDrawCommandsStart=216210609887, SwapBuffers=227273945956, FrameCompleted=227284154299, DequeueBufferDuration=3946, QueueBufferDuration=369258, GpuCompleted=227284154299, SwapBuffersCompleted=227278295106, DisplayPresentTime=13510996453752876, CommandSubmissionCompleted=227273945956, 
+01-01 11:10:32.250  2225  2248 D EGL_emulation: app_time_stats: avg=11597.97ms min=11597.97ms max=11597.97ms count=1
+01-01 11:10:32.266  2225  2254 I OpenGLRenderer: Davey! duration=10593ms; Flags=0, FrameTimelineVsyncId=49776, IntendedVsync=216739327792, Vsync=227272660704, InputEventId=0, HandleInputStart=227279104558, AnimationStart=227279107072, PerformTraversalsStart=227283739557, DrawStart=227286034406, FrameDeadline=227339327368, FrameInterval=227278631595, FrameStartTime=16666666, SyncQueued=227286562881, SyncStart=227295616414, IssueDrawCommandsStart=227295647240, SwapBuffers=227299594173, FrameCompleted=227342186890, DequeueBufferDuration=6903349, QueueBufferDuration=256401, GpuCompleted=227341986577, SwapBuffersCompleted=227342186890, DisplayPresentTime=12385105136844848, CommandSubmissionCompleted=227299594173, 
+01-01 11:10:33.824     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2340 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:35.904     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2343 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:37.970     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2346 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:40.047     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2349 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:42.138     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2352 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:42.856  2225  2248 D EGL_emulation: app_time_stats: avg=10606.00ms min=10606.00ms max=10606.00ms count=1
+01-01 11:10:44.210     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2355 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:46.289     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2358 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:48.358     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2361 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:50.478     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2364 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:52.568     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2367 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:53.618  2225  2248 D EGL_emulation: app_time_stats: avg=10761.71ms min=10761.71ms max=10761.71ms count=1
+01-01 11:10:53.620  2225  2225 I Gilavar : still
+01-01 11:10:53.620  2225  2225 I Choreographer: Skipped 1280 frames!  The application may be doing too much work on its main thread.
+01-01 11:10:54.605     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2370 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-01 11:10:55.620     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
