@@ -60,6 +60,8 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
     private LinearLayout buttons, card;
     private TextView cardText;
     private boolean ready, velvet, resumed;
+    /** Сколько кадров еще нарисовать, после чего замереть; -1 рисовать всегда. Нужен только эмулятору без видеокарты. */
+    private int framesLeft = -1;
     private long lastFrame, lastLabel, openedAt;
     private volatile String failure;
 
@@ -298,12 +300,16 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
             load();
             return;
         }
-        if (swapChain == null) return;
+        if (swapChain == null || framesLeft == 0) return;
         room.update(seconds, orbit);
         if (benchmark != null && !room.motion.turning()) room.motion.turn();
         if (renderer.beginFrame(swapChain, now)) {
             room.render(renderer);
             renderer.endFrame();
+            if (framesLeft > 0 && --framesLeft == 0) {
+                engine.flushAndWait();
+                Log.i(TAG, "still");
+            }
         }
         float cpu = (System.nanoTime() - start) / 1e6f, gpu = gpuTime();
         meter.frame(now, cpu, gpu);
@@ -338,8 +344,14 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
 
     /** Для проверки на эмуляторе: сразу открыть нужный вид. */
     private void fromIntent(Intent i) {
+        if (i.getBooleanExtra("still", false)) {
+            framesLeft = 6;
+            quality = Quality.LIGHT;
+            room.apply(quality, false);
+        }
         if (i.getBooleanExtra("velvet", false)) changeDress();
         if (i.getBooleanExtra("face", false)) orbit.toggleFace();
+        if (framesLeft > 0) for (int k = 0; k < 60; k++) orbit.update(.1);
         if (i.getBooleanExtra("bench", false)) measure();
     }
 

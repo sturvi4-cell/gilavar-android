@@ -10,7 +10,7 @@ echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sud
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 "$tools/sdkmanager" --install emulator platform-tools "$image" > /dev/null
 echo no | "$tools/avdmanager" create avd -n phone -k "$image" --force
-printf 'hw.lcd.width=540\nhw.lcd.height=1200\nhw.lcd.density=210\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+printf 'hw.lcd.width=450\nhw.lcd.height=1000\nhw.lcd.density=175\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
 "$sdk/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$out/emulator.log" 2>&1 &
 adb=$sdk/platform-tools/adb
 timeout 300 "$adb" wait-for-device
@@ -20,7 +20,7 @@ shot() { # имя, пауза, дополнительные параметры �
   local name=$1 wait=$2; shift 2
   timeout 20 "$adb" shell am force-stop az.gilavar.app; timeout 20 "$adb" logcat -c
   timeout 60 "$adb" shell am start -W -n az.gilavar.app/.MainActivity "$@" | grep -i "status\|time"
-  for i in $(seq 90); do timeout 20 "$adb" logcat -d -s Gilavar | grep -q "ready\|Не " && break; sleep 2; done
+  for i in $(seq 90); do timeout 20 "$adb" logcat -d -s Gilavar | grep -q "${until_:-ready}\|Не " && break; sleep 2; done
   sleep "$wait"
   timeout 30 "$adb" logcat -d > "$out/$name.log"
   for i in 1 2 3 4 5; do # программная графика медленная, снимок экрана может не дождаться кадра
@@ -31,10 +31,14 @@ shot() { # имя, пауза, дополнительные параметры �
   grep " fps " "$out/$name.log" | tail -2
 }
 set +e
-shot satin 20
-shot velvet 30 --ez velvet true
-shot face 25 --ez face true
+# программная видеокарта рисует кадр секундами, поэтому для снимков сцена замирает после нескольких кадров
+until_=still
+shot satin 3 --ez still true
+shot velvet 3 --ez still true --ez velvet true
+shot face 3 --ez still true --ez face true
+until_=ready
+shot live 40
 set -e
-grep -q "Gilavar.*ready" "$out/satin.log"
+grep -q "Gilavar.*still" "$out/satin.log"
 ! grep -q "FATAL EXCEPTION\|Fatal signal" "$out"/*.log
 [ -s "$out/satin.png" ]
