@@ -6,7 +6,7 @@
 | Фигура, кожа, глаза, зубы: Vitruvian из набора CharMorph | Sean Buckley, Olaf Delgado-Friedrichs; зубы и роговица J Hill, брови Mindfront | CC0 1.0 |
 | Основа прически: Eve из набора Vitruvian для CharMorph | авторы набора | CC0 1.0 |
 | Паркет Herringbone Parquet | Jenelle van Heerden, Sergej Majboroda, Poly Haven | CC0 1.0 |
-| Штукатурка Painted Plaster Wall | Amal Kumar, Poly Haven | CC0 1.0 |
+| Штукатурка White Plaster Rough 01 | Rob Tuytel, Poly Haven | CC0 1.0 |
 | Бархат Velour Velvet, букле Wool Boucle | colormass, Rico Cilliers, Poly Haven | CC0 1.0 |
 | Столик Side Table Tall 01, растение Potted Plant 04 | James Ray Cock, Poly Haven | CC0 1.0 |
 | Ваза Brass Vase 01 | Rico Cilliers, Poly Haven | CC0 1.0 |
