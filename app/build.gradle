@@ -22,8 +22,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    // эти файлы уже сжаты или читаются целиком, второй раз жать их незачем
-    androidResources { noCompress += ['tex', 'vat'] }
     lint { abortOnError = true }
 }
 

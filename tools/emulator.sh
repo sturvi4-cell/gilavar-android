@@ -4,12 +4,13 @@ set -e
 apk=$1; out=$2; mkdir -p "$out"
 sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
 tools=$(ls -d "$sdk"/cmdline-tools/*/bin | tail -1)
+export ANDROID_AVD_HOME=$PWD/avd; mkdir -p "$ANDROID_AVD_HOME"
 image="system-images;android-34;aosp_atd;x86_64"
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
 sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 "$tools/sdkmanager" --install emulator platform-tools "$image" > /dev/null
 echo no | "$tools/avdmanager" create avd -n phone -k "$image" --force
-printf 'hw.lcd.width=540\nhw.lcd.height=1200\nhw.lcd.density=210\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> ~/.android/avd/phone.avd/config.ini
+printf 'hw.lcd.width=540\nhw.lcd.height=1200\nhw.lcd.density=210\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
 "$sdk/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$out/emulator.log" 2>&1 &
 adb=$sdk/platform-tools/adb
 timeout 300 "$adb" wait-for-device

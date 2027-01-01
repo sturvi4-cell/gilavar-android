@@ -65,3 +65,26 @@ jobs:
           name: shots
           path: shots
           retention-days: 3
+
+  builds:
+    # последняя сборка и снимки лежат в ветке builds: их видно без входа в Actions
+    needs: [apk, emulator]
+    if: always() && needs.apk.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: in
+      - name: Ветка builds
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cd out && git init -q -b builds
+          cp "$(find ../in/apk -name '*release*.apk' | head -1)" gilavar-unsigned.apk
+          cp -r ../in/shots . 2>/dev/null || true
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Сборка ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" builds
