@@ -62,6 +62,7 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
     private boolean ready, velvet, resumed;
     /** Сколько кадров еще нарисовать, после чего замереть; -1 рисовать всегда. Нужен только эмулятору без видеокарты. */
     private int framesLeft = -1;
+    private int drawnFrames;
     private long lastFrame, lastLabel, openedAt;
     private volatile String failure;
 
@@ -307,6 +308,7 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         // если видеочип не успевает, движок пропускает кадр: такой кадр в счет не идет
         boolean drawn = renderer.beginFrame(swapChain, now);
         if (drawn) {
+            if (++drawnFrames == 3) curtainUp();
             room.render(renderer);
             renderer.endFrame();
             if (framesLeft > 0 && --framesLeft == 0) {
@@ -330,9 +332,7 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         try {
             if (failure == null && room.uploadSome(12_000_000L)) {
                 ready = true;
-                loading.setVisibility(View.GONE);
-                buttons.setVisibility(View.VISIBLE);
-                counter.setVisibility(View.VISIBLE);
+                loading.setText("Зажигаю свет");
                 Log.i(TAG, String.format(Locale.ROOT, "ready %.1f s, %d triangles, %d draws", (System.nanoTime() - openedAt) / 1e9, room.triangles, room.draws));
                 fromIntent(getIntent());
                 return;
@@ -345,11 +345,19 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
                 : "Открываю примерочную, " + Math.round(room.progress() * 100) + "%");
     }
 
+    /** Первые кадры видеочип готовит программы, поэтому надпись убираем только с готовой картинкой. */
+    private void curtainUp() {
+        loading.setVisibility(View.GONE);
+        counter.setVisibility(View.VISIBLE);
+        if (benchmark == null) buttons.setVisibility(View.VISIBLE);
+        meter.reset();
+    }
+
     /** Для проверки на эмуляторе: сразу открыть нужный вид. */
     private void fromIntent(Intent i) {
         if (i.getBooleanExtra("still", false)) {
             framesLeft = 6;
-            quality = Quality.LIGHT;
+            quality = Quality.values()[i.getIntExtra("level", 0)];
             room.apply(quality, false);
         }
         if (i.getBooleanExtra("velvet", false)) changeDress();

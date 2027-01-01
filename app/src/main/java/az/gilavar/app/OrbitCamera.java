@@ -3,8 +3,8 @@ package az.gilavar.app;
 /** Камера примерочной: от полного роста до портрета, с мягкой доводкой. */
 final class OrbitCamera {
     private static final double[] FULL_EYE = {-.12, 1.40, 3.45}, FULL_AT = {.05, .97, 0};
-    private static final double[] FACE_EYE = {.16, 1.70, 1.45}, FACE_AT = {.0, 1.625, 0};
-    private static final double FULL_MM = 41, FACE_MM = 92;
+    private static final double[] FACE_EYE = {.16, 1.70, 1.45}, FACE_AT = {.02, 1.672, 0};
+    private static final double FULL_MM = 41, FACE_MM = 84;
 
     private double yaw, pitch, zoom, yawTo, pitchTo, zoomTo;
     final double[] eye = new double[3], at = new double[3];

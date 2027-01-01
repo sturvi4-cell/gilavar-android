@@ -73,6 +73,7 @@ final class RoomScene {
     private volatile int filesRead, filesTotal = 1;
     private int next;
     int triangles, draws;
+    private int roomTriangles, satinTriangles, velvetTriangles;
     private int width = 1, height = 1;
     private Quality quality = Quality.NORMAL;
 
@@ -299,11 +300,16 @@ final class RoomScene {
         TransformManager tm = engine.getTransformManager();
         if (!tm.hasComponent(e)) tm.create(e);
         entities.put(p[1], e);
-        if (p[1].startsWith("dress")) satin.add(p[1]);
-        else if (p[1].startsWith("velvet")) velvet.add(p[1]);
-        else {
+        if (p[1].startsWith("dress")) {
+            satin.add(p[1]);
+            satinTriangles += m.indexCount / 3;
+            draws++;
+        } else if (p[1].startsWith("velvet")) {
+            velvet.add(p[1]);
+            velvetTriangles += m.indexCount / 3;
+        } else {
             scene.addEntity(e);
-            triangles += m.indexCount / 3;
+            roomTriangles += m.indexCount / 3;
             draws++;
         }
     }
@@ -501,7 +507,6 @@ final class RoomScene {
         ao.power = post("aopow");
         ao.aoType = q == Quality.FULL ? View.AmbientOcclusionOptions.AmbientOcclusionType.GTAO
                 : View.AmbientOcclusionOptions.AmbientOcclusionType.SAO;
-        ao.bentNormals = q == Quality.FULL;
         ao.quality = q == Quality.FULL ? View.QualityLevel.HIGH : View.QualityLevel.LOW;
         ao.lowPassFilter = View.QualityLevel.MEDIUM;
         ao.upsampling = View.QualityLevel.HIGH;
@@ -523,6 +528,7 @@ final class RoomScene {
 
     /** Меняет платье: атласное или бархатное. */
     void wear(boolean velvetDress) {
+        triangles = roomTriangles + (velvetDress ? velvetTriangles : satinTriangles);
         for (String n : satin) show(n, !velvetDress);
         for (String n : velvet) show(n, velvetDress);
     }

@@ -43,8 +43,9 @@ until_=still
 shot satin 3 --ez still true
 shot velvet 3 --ez still true --ez velvet true
 shot face 3 --ez still true --ez face true
+shot full 3 --ez still true --ei level 2
 until_=ready
-shot live 30
+shot live 50
 # настоящее касание кнопки «Другое платье», затем замер скорости целиком
 "$adb" shell input tap 120 882; sleep 15
 "$adb" logcat -d -s Gilavar | grep "платье" || echo "касание не дошло"
