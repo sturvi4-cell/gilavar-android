@@ -1,7 +1,7 @@
 #!/bin/bash
 # Ставит APK на эмулятор, открывает примерочную и снимает экран: tools/emulator.sh app.apk папка_снимков [программная видеокарта]
 set -e
-apk=$1; out=$2; gpu=${3:-swangle_indirect}; mkdir -p "$out"
+apk=$1; out=$2; gpu=${3:-host}; mkdir -p "$out"
 sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
 tools=$(ls -d "$sdk"/cmdline-tools/*/bin | tail -1)
 export ANDROID_AVD_HOME=$PWD/avd; mkdir -p "$ANDROID_AVD_HOME"
@@ -11,7 +11,7 @@ sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
 "$tools/sdkmanager" --install emulator platform-tools "$image" > /dev/null
 echo no | "$tools/avdmanager" create avd -n phone -k "$image" --force
 printf 'hw.lcd.width=450\nhw.lcd.height=1000\nhw.lcd.density=175\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
-if [ "$gpu" = host ]; then
+if [ "$gpu" = host ]; then # видеокарты у сервера нет, ее заменяет Mesa; встроенная в эмулятор на этой сцене падает
   sudo apt-get -qq install -y xvfb libgl1-mesa-dri libegl1 libglx-mesa0 > /dev/null 2>&1
   Xvfb :9 -screen 0 1280x1024x24 +extension GLX > /dev/null 2>&1 &
   export DISPLAY=:9 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe

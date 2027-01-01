@@ -21,14 +21,14 @@ final class Benchmark {
     boolean running() { return level >= 0; }
 
     /** @return новый уровень, если пора переключиться, иначе null */
-    Quality frame(double seconds, long nanos, float cpuMs, float gpuMs) {
+    Quality frame(double seconds, boolean drawn, long nanos, float cpuMs, float gpuMs) {
         double before = time;
         time += seconds;
         if (before < WARM) {
             if (time >= WARM) meter.reset();
             return null;
         }
-        meter.frame(nanos, cpuMs, gpuMs);
+        if (drawn) meter.frame(nanos, cpuMs, gpuMs);
         if (time < WARM + LENGTH) return null;
         Quality q = Quality.values()[level];
         report.append(String.format(Locale.ROOT, "%s: %.0f кадров/с, худшие %.0f, процессор %.1f мс, видеочип %s%n",

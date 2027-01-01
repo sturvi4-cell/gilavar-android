@@ -303,7 +303,9 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         if (swapChain == null || framesLeft == 0) return;
         room.update(seconds, orbit);
         if (benchmark != null && !room.motion.turning()) room.motion.turn();
-        if (renderer.beginFrame(swapChain, now)) {
+        // если видеочип не успевает, движок пропускает кадр: такой кадр в счет не идет
+        boolean drawn = renderer.beginFrame(swapChain, now);
+        if (drawn) {
             room.render(renderer);
             renderer.endFrame();
             if (framesLeft > 0 && --framesLeft == 0) {
@@ -312,9 +314,9 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
             }
         }
         float cpu = (System.nanoTime() - start) / 1e6f, gpu = gpuTime();
-        meter.frame(now, cpu, gpu);
+        if (drawn) meter.frame(now, cpu, gpu);
         if (benchmark != null) {
-            Quality q = benchmark.frame(seconds, now, cpu, gpu);
+            Quality q = benchmark.frame(seconds, drawn, now, cpu, gpu);
             if (q != null) {
                 if (benchmark.running()) room.apply(q, false);
                 else finishMeasure();
