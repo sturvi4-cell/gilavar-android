@@ -18,16 +18,23 @@ timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d 
 "$adb" install -r "$apk"
 shot() { # имя, пауза, дополнительные параметры запуска
   local name=$1 wait=$2; shift 2
-  "$adb" shell am force-stop az.gilavar.app; "$adb" logcat -c
-  "$adb" shell am start -W -n az.gilavar.app/.MainActivity "$@"
-  for i in $(seq 90); do "$adb" logcat -d -s Gilavar | grep -q "ready\|Не " && break; sleep 2; done
+  timeout 20 "$adb" shell am force-stop az.gilavar.app; timeout 20 "$adb" logcat -c
+  timeout 60 "$adb" shell am start -W -n az.gilavar.app/.MainActivity "$@" | grep -i "status\|time"
+  for i in $(seq 90); do timeout 20 "$adb" logcat -d -s Gilavar | grep -q "ready\|Не " && break; sleep 2; done
   sleep "$wait"
-  "$adb" exec-out screencap -p > "$out/$name.png"
-  "$adb" logcat -d > "$out/$name.log"
-  grep "Gilavar\|FATAL\|filament\|Filament" "$out/$name.log" | tail -25 || true
+  timeout 30 "$adb" logcat -d > "$out/$name.log"
+  for i in 1 2 3 4 5; do # программная графика медленная, снимок экрана может не дождаться кадра
+    timeout 60 "$adb" exec-out screencap -p > "$out/$name.png" && [ -s "$out/$name.png" ] && break
+    echo "снимок $name: попытка $i не удалась"; sleep 5; timeout 60 "$adb" wait-for-device
+  done
+  echo "== $name"; grep "Gilavar\|FATAL\|Fatal signal\|ilament\|AndroidRuntime" "$out/$name.log" | grep -v " fps " | tail -25
+  grep " fps " "$out/$name.log" | tail -2
 }
+set +e
 shot satin 20
 shot velvet 30 --ez velvet true
 shot face 25 --ez face true
+set -e
 grep -q "Gilavar.*ready" "$out/satin.log"
 ! grep -q "FATAL EXCEPTION\|Fatal signal" "$out"/*.log
+[ -s "$out/satin.png" ]
