@@ -1,0 +1,2 @@
+material { name : mirror, shadingModel : unlit, flipUV:false, parameters : [ {type:sampler2d,name:refl},{type:float3,name:tint},{type:sampler2d,name:smudge} ], requires:[uv0] }
+fragment { void material(inout MaterialInputs material){ prepareMaterial(material); vec2 uv=getNormalizedViewportCoord().xy; float s=texture(materialParams_smudge,getUV0()*.6).r; vec3 c=textureLod(materialParams_refl,uv,0.0).rgb*materialParams.tint; material.baseColor=vec4(c+vec3(.012,.011,.010)*s,1.0); } }

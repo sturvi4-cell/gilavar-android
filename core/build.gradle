@@ -1,0 +1,16 @@
+// Правила игры: чистая Java, без Android. Тесты запускаются обычной программой, без сторонних библиотек.
+plugins { id 'java-library' }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.register('rules', JavaExec) {
+    description = 'Проверки правил игры'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'az.gilavar.core.EngineTests'
+}
+tasks.named('test') { enabled = false }
+tasks.named('check') { dependsOn 'rules' }

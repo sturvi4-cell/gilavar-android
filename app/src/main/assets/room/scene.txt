@@ -1,0 +1,228 @@
+matl skin skin.filamat
+matl eye eye.filamat
+matl pbrtex pbrtex.filamat
+matl pbr pbr.filamat
+matl hair hair.filamat
+matl lash lash.filamat
+matl satin satin.filamat
+matl room room.filamat
+matl mirror mirror.filamat
+matl glow glow.filamat
+matl view view.filamat
+matl voile voile.filamat
+matl blob blob.filamat
+matl velvet velvet.filamat
+matl skin_a skin_a.filamat
+matl satin_a satin_a.filamat
+matl velvet_a velvet_a.filamat
+matl hair_a hair_a.filamat
+matl lash_a lash_a.filamat
+matl pbr_a pbr_a.filamat
+anim anim.bin
+face face.txt
+tex c1 c1.tex
+tex n1 n1.tex
+tex o1 o1.tex
+tex c2 c2.tex
+tex n2 n2.tex
+tex o2 o2.tex
+tex c3 c3.tex
+tex n3 n3.tex
+tex o3 o3.tex
+tex c4 c4.tex
+tex n4 n4.tex
+tex o4 o4.tex
+tex scl scl.tex
+tex iri iri.tex
+tex mou mou.tex
+tex wh wh.tex
+tex fn fn.tex
+tex str str.tex
+inst s1 skin color=@c1 normal=@n1 orm=@o1 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0.84 brow=.050,.028,.018 broww=1.0
+inst s2 skin color=@c2 normal=@n2 orm=@o2 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0 brow=.050,.028,.018 broww=0
+inst s3 skin color=@c3 normal=@n3 orm=@o3 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0 brow=.050,.028,.018 broww=0
+inst s4 skin color=@c4 normal=@n4 orm=@o4 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0 brow=.050,.028,.018 broww=0
+inst eyL eye sclera=@scl iris=@iri iristint=.50,.50,.56 irisr=.455 depth=.35 pupil=.33 refr=1 fwd=-0.03314,-0.10721,0.99368 rgt=0.99826,-0.05850,-0.00792 hfwd=0.00270,-0.08868,0.99606 hrgt=0.99826,-0.05850,-0.00792
+inst eyR eye sclera=@scl iris=@iri iristint=.50,.50,.56 irisr=.455 depth=.35 pupil=.33 refr=1 fwd=-0.01368,-0.10847,0.99401 rgt=0.99826,-0.05850,-0.00792 hfwd=0.00270,-0.08868,0.99606 hrgt=0.99826,-0.05850,-0.00792
+inst mo pbrtex base=1,1,1 color=@mou normal=@fn orm=@wh bump=1 tile=1,1 rough=.35 metal=0 refl=.5 cc=0 emis=0,0,0
+inst la lash base=.008,.005,.004
+inst h hair root=.034,.0150,.0078 tip=.082,.036,.0165 rough=.40 spec=1.1 scatter=1.15 alpha=1 strands=@str
+mesh skin0 skin0.msh
+inst i_skin0 skin_a color=@c1 normal=@n1 orm=@o1 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0.84 brow=.050,.028,.018 broww=1.0
+vat i_skin0 skin0.vat skin0
+draw skin0 skin0 i_skin0  rig=yaw
+mesh skin1 skin1.msh
+inst i_skin1 skin_a color=@c2 normal=@n2 orm=@o2 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0 brow=.050,.028,.018 broww=0
+vat i_skin1 skin1.vat skin1
+draw skin1 skin1 i_skin1  rig=yaw
+mesh skin2 skin2.msh
+inst i_skin2 skin_a color=@c3 normal=@n3 orm=@o3 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0 brow=.050,.028,.018 broww=0
+vat i_skin2 skin2.vat skin2
+draw skin2 skin2 i_skin2  rig=yaw
+mesh skin3 skin3.msh
+inst i_skin3 skin_a color=@c4 normal=@n4 orm=@o4 tint=1.07,1.04,1.02 bump=1 rough=1.22 sss=1 makeup=0 lip=.53,.115,.120 lipw=0 brow=.050,.028,.018 broww=0
+vat i_skin3 skin3.vat skin3
+draw skin3 skin3 i_skin3  rig=yaw
+mesh eyeL eyeL.msh
+draw eyeL eyeL eyL cast=0 rig=head
+mesh eyeR eyeR.msh
+draw eyeR eyeR eyR cast=0 rig=head
+mesh mouth mouth.msh
+draw mouth mouth mo cast=0 rig=head
+mesh lash lash.msh
+inst i_lash lash_a base=.008,.005,.004
+vat i_lash lash.vat lash
+draw lash lash i_lash cast=0 rig=yaw
+mesh hair hair.msh
+inst i_hair hair_a root=.034,.0150,.0078 tip=.082,.036,.0165 rough=.40 spec=1.1 scatter=1.15 alpha=1 strands=@str
+vat i_hair hair.vat hair
+draw hair hair i_hair  rig=yaw
+tex tsat tsat.tex
+tex twr twr.tex
+inst sat satin base=.012,.150,.105 sheen=.02,.06,.045 weave=@tsat tile=90 bump=.22 wrink=@twr wr=.045 rough=.52 aniso=.72 spec=.5 met=.55
+tex tflc tflc.tex
+tex tfln tfln.tex
+tex tflo tflo.tex
+tex tplc tplc.tex
+tex tpln tpln.tex
+tex tplo tplo.tex
+tex tvlc tvlc.tex
+tex tvln tvln.tex
+tex tvlo tvlo.tex
+tex tboc tboc.tex
+tex tbon tbon.tex
+tex tboo tboo.tex
+tex tsmu tsmu.tex
+inst rfloor room base=1.05000,0.92000,0.80000 color=@tflc normal=@tfln orm=@tflo bump=1 tile=0.62000,0.62000 rough=0.85 metal=0 refl=0.5 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rwall room base=1.02000,0.86000,0.78000 color=@wh normal=@tpln orm=@tplo bump=0.35 tile=0.70000,0.70000 rough=1 metal=0 refl=0.4 sheen=0.00000,0.00000,0.00000 gi=700 gray=0.75
+inst rceil room base=0.82000,0.78000,0.72000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.9 metal=0 refl=0.3 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rflute room base=0.74000,0.58000,0.50000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.42 metal=0 refl=0.45 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rtrim room base=0.80000,0.67000,0.60000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.4 metal=0 refl=0.45 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rcurtain room base=0.95000,0.16000,0.13000 color=@tvlc normal=@tvln orm=@tvlo bump=0.6 tile=1.60000,1.60000 rough=1.1 metal=0 refl=0.3 sheen=0.30000,0.07000,0.05000 gi=700 gray=0.7
+inst rcurtain2 room base=0.95000,0.16000,0.13000 color=@tvlc normal=@tvln orm=@tvlo bump=0.6 tile=1.60000,1.60000 rough=1.1 metal=0 refl=0.3 sheen=0.30000,0.07000,0.05000 gi=700 gray=0.7
+inst rbrass room base=0.86000,0.62000,0.30000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.26 metal=1 refl=0.5 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rpouf room base=1.05000,0.93000,0.80000 color=@tboc normal=@tbon orm=@tboo bump=1.2 tile=3.20000,3.20000 rough=1 metal=0 refl=0.3 sheen=0.10000,0.09000,0.08000 gi=700 gray=0.5
+inst rrug room base=0.74000,0.66000,0.57000 color=@wh normal=@tbon orm=@tboo bump=1.6 tile=2.60000,2.60000 rough=1 metal=0 refl=0.2 sheen=0.08000,0.07000,0.06000 gi=700 gray=0.6
+inst rwinframe room base=0.80000,0.67000,0.60000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.4 metal=0 refl=0.45 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rdrape room base=0.78000,0.55000,0.45000 color=@tvlc normal=@tvln orm=@tvlo bump=0.6 tile=1.60000,1.60000 rough=1.1 metal=0 refl=0.3 sheen=0.16000,0.10000,0.08000 gi=700 gray=0.8
+inst rrail room base=0.86000,0.62000,0.30000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.24 metal=1 refl=0.5 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+inst rg1 room base=0.80000,0.72000,0.62000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.42 metal=0 refl=0.5 sheen=0.12000,0.10000,0.08000 gi=700 gray=0
+inst rg2 room base=0.04000,0.04000,0.05000 color=@tvlc normal=@tvln orm=@tvlo bump=0.5 tile=1.60000,1.60000 rough=1 metal=0 refl=0.3 sheen=0.05000,0.05000,0.07000 gi=700 gray=0.9
+inst rg3 room base=0.62000,0.33000,0.30000 color=@wh normal=@fn orm=@wh bump=1 tile=1.00000,1.00000 rough=0.45 metal=0 refl=0.5 sheen=0.10000,0.06000,0.05000 gi=700 gray=0
+inst rg4 room base=0.42000,0.27000,0.17000 color=@tboc normal=@tbon orm=@tboo bump=1.0 tile=3.00000,3.00000 rough=1 metal=0 refl=0.3 sheen=0.05000,0.04000,0.03000 gi=700 gray=0.7
+tex tsea tsea.tex
+mesh r_floor r_floor.msh
+draw r_floor r_floor rfloor cast=0 ch=1 mir=1
+mesh r_wall r_wall.msh
+draw r_wall r_wall rwall cast=0 ch=1 mir=1
+mesh r_ceil r_ceil.msh
+draw r_ceil r_ceil rceil cast=0 ch=1 mir=1
+mesh r_flute r_flute.msh
+draw r_flute r_flute rflute cast=0 ch=1 mir=1
+mesh r_trim r_trim.msh
+draw r_trim r_trim rtrim cast=0 ch=1 mir=1
+mesh r_curtain r_curtain.msh
+draw r_curtain r_curtain rcurtain cast=1 ch=1 mir=1
+mesh r_curtain2 r_curtain2.msh
+draw r_curtain2 r_curtain2 rcurtain2 cast=0 ch=1 mir=1
+mesh r_pouf r_pouf.msh
+draw r_pouf r_pouf rpouf cast=1 ch=1 mir=1
+mesh r_rug r_rug.msh
+draw r_rug r_rug rrug cast=0 ch=1 mir=1
+mesh r_winframe r_winframe.msh
+draw r_winframe r_winframe rwinframe cast=0 ch=1 mir=1
+mesh r_drape r_drape.msh
+draw r_drape r_drape rdrape cast=0 ch=1 mir=1
+mesh r_rail r_rail.msh
+draw r_rail r_rail rrail cast=0 ch=1 mir=1
+mesh r_g1 r_g1.msh
+draw r_g1 r_g1 rg1 cast=0 ch=1 mir=1
+mesh r_g2 r_g2.msh
+draw r_g2 r_g2 rg2 cast=0 ch=1 mir=1
+mesh r_g3 r_g3.msh
+draw r_g3 r_g3 rg3 cast=0 ch=1 mir=1
+mesh r_g4 r_g4.msh
+draw r_g4 r_g4 rg4 cast=0 ch=1 mir=1
+mesh r_brass r_brass.msh
+draw r_brass r_brass rbrass cast=0 ch=1 mir=0
+inst gGlobe glow col=1,.72,.45 nits=9000
+inst gCove glow col=1,.78,.55 nits=4200
+inst gWin view tx=@tsea nits=3000
+inst gVo voile col=1,.955,.90 nits=2100 opac=.42
+inst gPan glow col=1,.9,.78 nits=3000
+mesh r_globes r_globes.msh
+draw r_globes r_globes gGlobe cast=0 recv=0
+mesh r_cove r_cove.msh
+draw r_cove r_cove gCove cast=0 recv=0
+mesh r_window r_window.msh
+draw r_window r_window gWin cast=0 recv=0
+mesh r_panel r_panel.msh
+draw r_panel r_panel gPan cast=0 recv=0
+mesh r_sheer r_sheer.msh
+draw r_sheer r_sheer gVo cast=0 recv=0
+inst blb blob opac=.62
+mesh r_blob r_blob.msh
+draw r_blob r_blob blb cast=0 recv=0 rig=yaw
+tex tside_table_tall_01_0c tside_table_tall_01_0c.tex
+tex tside_table_tall_01_0n tside_table_tall_01_0n.tex
+tex tside_table_tall_01_0o tside_table_tall_01_0o.tex
+inst rside_table_tall_01_0 room base=1.00000,1.00000,1.00000 color=@tside_table_tall_01_0c normal=@tside_table_tall_01_0n orm=@tside_table_tall_01_0o bump=1 tile=1.00000,1.00000 rough=1 metal=-1 refl=0.5 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+mesh r_side_table_tall_01_0 r_side_table_tall_01_0.msh
+draw r_side_table_tall_01_0 r_side_table_tall_01_0 rside_table_tall_01_0 cast=0 ch=1
+tex tbrass_vase_01_0c tbrass_vase_01_0c.tex
+tex tbrass_vase_01_0n tbrass_vase_01_0n.tex
+tex tbrass_vase_01_0o tbrass_vase_01_0o.tex
+inst rbrass_vase_01_0 room base=1.00000,1.00000,1.00000 color=@tbrass_vase_01_0c normal=@tbrass_vase_01_0n orm=@tbrass_vase_01_0o bump=1 tile=1.00000,1.00000 rough=1 metal=-1 refl=0.5 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+mesh r_brass_vase_01_0 r_brass_vase_01_0.msh
+draw r_brass_vase_01_0 r_brass_vase_01_0 rbrass_vase_01_0 cast=0 ch=1
+tex tpotted_plant_04_0c tpotted_plant_04_0c.tex
+tex tpotted_plant_04_0n tpotted_plant_04_0n.tex
+tex tpotted_plant_04_0o tpotted_plant_04_0o.tex
+inst rpotted_plant_04_0 room base=1.00000,1.00000,1.00000 color=@tpotted_plant_04_0c normal=@tpotted_plant_04_0n orm=@tpotted_plant_04_0o bump=1 tile=1.00000,1.00000 rough=1 metal=-1 refl=0.5 sheen=0.00000,0.00000,0.00000 gi=700 gray=0
+mesh r_potted_plant_04_0 r_potted_plant_04_0.msh
+draw r_potted_plant_04_0 r_potted_plant_04_0 rpotted_plant_04_0 cast=0 ch=1
+inst vel velvet base=.085,.008,.017 sheen=.46,.15,.18 weave=@tvln tile=1.8 bump=.7 nap=.6
+mesh dress dress.msh
+inst i_dress satin_a base=.012,.150,.105 sheen=.02,.06,.045 weave=@tsat tile=90 bump=.22 wrink=@twr wr=.045 rough=.52 aniso=.72 spec=.5 met=.55
+vat i_dress dress.vat dress
+draw dress dress i_dress cast=0 rig=yaw
+mesh dress_b dress_b.msh
+inst i_dress_b satin_a base=.012,.150,.105 sheen=.02,.06,.045 weave=@tsat tile=90 bump=.22 wrink=@twr wr=.045 rough=.52 aniso=.72 spec=.5 met=.55
+vat i_dress_b dress.vat dress
+draw dress_b dress_b i_dress_b  rig=yaw
+mesh dress_trim dress_trim.msh
+inst i_dress_trim satin_a base=.012,.150,.105 sheen=.02,.06,.045 weave=@tsat tile=90 bump=.22 wrink=@twr wr=.045 rough=.52 aniso=.72 spec=.5 met=.55
+vat i_dress_trim dress_trim.vat dress_trim
+draw dress_trim dress_trim i_dress_trim cast=0 rig=yaw
+inst gold pbr base=.95,.68,.36 rough=.22 metal=1 refl=.5
+inst lea pbr base=.80,.52,.36 rough=.36 metal=.6 refl=.5
+mesh shoe shoe.msh
+draw shoe shoe lea  rig=yaw
+mesh heel heel.msh
+draw heel heel lea  rig=yaw
+mesh gold gold.msh
+inst i_gold pbr_a base=.95,.68,.36 rough=.22 metal=1 refl=.5
+vat i_gold gold.vat gold
+draw gold gold i_gold  rig=yaw
+mirror refl 0.62000 0.00000 -1.22000 -0.32526 0.04362 0.94462 1.0
+inst rmir mirror refl=@refl tint=.86,.86,.84 smudge=@tsmu
+mesh r_mirror r_mirror.msh
+draw r_mirror r_mirror rmir cast=0 recv=0 mir=0
+ibl room.ktx 700 0
+light key spot pos=-.85,2.135,2.35 to=0,1.505,0 int=17500 col=1,.965,.93 fall=8 cone=.24,.55 shadow=1 res=640 bulb=.5 ch=3 bias=.0006,.6
+light fill spot pos=1.0,1.435,2.3 to=0,1.535,0 int=4200 col=1,.94,.89 fall=7 cone=.3,.6 shadow=0 ch=1
+light rim spot pos=1.25,2.235,-1.15 to=0,1.535,0 int=8000 col=1,.74,.48 fall=5 cone=.3,.7 shadow=1 res=1024 bulb=.09 ch=1 bias=.0006,.6
+light hairl spot pos=-.55,2.835,-.85 to=0,1.685,0 int=5200 col=1,.86,.70 fall=5 cone=.3,.6 shadow=0 ch=1
+post shadow=pcf ao=1 aor=.12 aopow=1.2 bent=1 gtao=1 taa=1 msaa=4 bloom=.10 bloomth=1 tone=agxp vig=.8 dof=1 temp=-.02 con=1.12 sat=1.04 exp=.06 shadows=.96,.98,1.04 highs=1.01,1.0,.985
+mesh velvet velvet.msh
+inst i_velvet velvet_a base=.085,.008,.017 sheen=.46,.15,.18 weave=@tvln tile=1.8 bump=.7 nap=.6
+vat i_velvet velvet.vat velvet
+draw velvet velvet i_velvet cast=0 rig=yaw
+mesh velvet_b velvet_b.msh
+inst i_velvet_b velvet_a base=.085,.008,.017 sheen=.46,.15,.18 weave=@tvln tile=1.8 bump=.7 nap=.6
+vat i_velvet_b velvet.vat velvet
+draw velvet_b velvet_b i_velvet_b  rig=yaw
+mesh velvet_trim velvet_trim.msh
+inst i_velvet_trim velvet_a base=.085,.008,.017 sheen=.46,.15,.18 weave=@tvln tile=1.8 bump=.7 nap=.6
+vat i_velvet_trim velvet_trim.vat velvet_trim
+draw velvet_trim velvet_trim i_velvet_trim cast=0 rig=yaw

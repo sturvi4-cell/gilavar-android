@@ -1,0 +1,2 @@
+material { name : blob, shadingModel : unlit, flipUV:false, doubleSided:true, blending: transparent, depthWrite:false, parameters : [ {type:float,name:opac} ], requires:[uv0] }
+fragment { void material(inout MaterialInputs material){ prepareMaterial(material); vec2 p=getUV0()*2.0-1.0; float a=materialParams.opac*pow(clamp(1.0-dot(p,p),0.0,1.0),1.6); material.baseColor=vec4(vec3(.030,.018,.012)*.0,a); } }

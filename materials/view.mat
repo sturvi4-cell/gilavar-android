@@ -1,0 +1,2 @@
+material { name : view, shadingModel : unlit, flipUV:false, doubleSided:true, parameters : [ {type:sampler2d,name:tx},{type:float,name:nits} ], requires:[uv0] }
+fragment { void material(inout MaterialInputs material){ prepareMaterial(material); material.baseColor=vec4(texture(materialParams_tx,getUV0()).rgb*materialParams.nits*getExposure(),1.0); } }

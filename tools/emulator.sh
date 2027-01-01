@@ -1,0 +1,32 @@
+#!/bin/bash
+# Ставит APK на эмулятор, открывает примерочную и снимает экран: tools/emulator.sh app.apk папка_снимков
+set -e
+apk=$1; out=$2; mkdir -p "$out"
+sdk=${ANDROID_HOME:-$ANDROID_SDK_ROOT}
+tools=$(ls -d "$sdk"/cmdline-tools/*/bin | tail -1)
+image="system-images;android-34;aosp_atd;x86_64"
+echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+"$tools/sdkmanager" --install emulator platform-tools "$image" > /dev/null
+echo no | "$tools/avdmanager" create avd -n phone -k "$image" --force
+printf 'hw.lcd.width=540\nhw.lcd.height=1200\nhw.lcd.density=210\nhw.ramSize=4096\nhw.cpu.ncore=4\ndisk.dataPartition.size=4G\n' >> ~/.android/avd/phone.avd/config.ini
+"$sdk/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$out/emulator.log" 2>&1 &
+adb=$sdk/platform-tools/adb
+timeout 300 "$adb" wait-for-device
+timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
+"$adb" install -r "$apk"
+shot() { # имя, пауза, дополнительные параметры запуска
+  local name=$1 wait=$2; shift 2
+  "$adb" shell am force-stop az.gilavar.app; "$adb" logcat -c
+  "$adb" shell am start -W -n az.gilavar.app/.MainActivity "$@"
+  for i in $(seq 90); do "$adb" logcat -d -s Gilavar | grep -q "ready\|Не " && break; sleep 2; done
+  sleep "$wait"
+  "$adb" exec-out screencap -p > "$out/$name.png"
+  "$adb" logcat -d > "$out/$name.log"
+  grep "Gilavar\|FATAL\|filament\|Filament" "$out/$name.log" | tail -25 || true
+}
+shot satin 20
+shot velvet 30 --ez velvet true
+shot face 25 --ez face true
+grep -q "Gilavar.*ready" "$out/satin.log"
+! grep -q "FATAL EXCEPTION\|Fatal signal" "$out"/*.log

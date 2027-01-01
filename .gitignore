@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+*.filamat
+*.jks
+*.keystore
+*.p12
+*.pem
+/signing/

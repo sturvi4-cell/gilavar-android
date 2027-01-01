@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Гилавар</string>
+    <color name="wine">#FF2A1216</color>
+    <style name="Room" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF140D0E</item>
+        <item name="android:colorAccent">#FFE3BE86</item>
+    </style>
+</resources>

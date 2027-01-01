@@ -1,0 +1,2 @@
+material { name : glow, shadingModel : unlit, flipUV:false, doubleSided:true, parameters : [ {type:float3,name:col},{type:float,name:nits} ] }
+fragment { void material(inout MaterialInputs material){ prepareMaterial(material); material.baseColor=vec4(materialParams.col*materialParams.nits*getExposure(),1.0); } }

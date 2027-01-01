@@ -1,0 +1,26 @@
+name: Проверка подписанного APK
+# Ветка check/* несет один готовый файл gilavar.apk: его подпись проверяет программа Google, затем он ставится на эмулятор.
+on:
+  push:
+    branches: ['check/**']
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Подпись
+        run: |
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/zipalign" -c -P 16 4 gilavar.apk
+          "$tools/apksigner" verify --verbose --print-certs gilavar.apk
+      - name: Запуск на эмуляторе
+        run: bash tools/emulator.sh gilavar.apk shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
+          retention-days: 3

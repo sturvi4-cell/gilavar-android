@@ -1,0 +1,19 @@
+material { name : eye, shadingModel : lit, flipUV : false, parameters : [ {type:sampler2d,name:sclera},{type:sampler2d,name:iris},{type:float3,name:iristint},{type:float,name:irisr},{type:float,name:depth},{type:float,name:pupil},{type:float,name:refr},{type:float3,name:fwd},{type:float3,name:rgt},{type:float3,name:hfwd},{type:float3,name:hrgt} ], requires : [uv0,color,custom0], variables : [loc] }
+vertex { void materialVertex(inout MaterialVertexInputs material){ material.loc=mesh_custom0; } }
+fragment {
+ void material(inout MaterialInputs material){
+  prepareMaterial(material);
+  vec3 p=variable_loc.xyz; // eye space, unit = eyeball radius, +z forward
+  float ao=getColor().a; vec3 p0=p; { vec3 hu=cross(materialParams.hfwd,materialParams.hrgt); vec3 wp=materialParams.hrgt*p.x+hu*p.y+materialParams.hfwd*p.z; vec3 gf=normalize(materialParams.fwd); vec3 gr=normalize(materialParams.rgt-gf*dot(gf,materialParams.rgt)); p=vec3(dot(wp,gr),dot(wp,cross(gf,gr)),dot(wp,gf)); } vec3 V=normalize(mat3(getUserWorldFromWorldMatrix())*getWorldViewVector());
+  vec3 f=normalize(materialParams.fwd); vec3 r=normalize(materialParams.rgt-f*dot(f,materialParams.rgt)); vec3 u=cross(f,r);
+  vec3 N=getWorldGeometricNormalVector(); vec3 n=normalize(vec3(p.xy*1.6,p.z)); n=normalize(r*n.x+u*n.y+f*n.z);
+  vec3 vr=refract(-V,n,1.0/1.336); vec3 vl=vec3(dot(vr,r),dot(vr,u),dot(vr,f)); if(materialParams.refr<.5)vl=vec3(0.0,0.0,-1.0);
+  float R=length(p.xy); float ir=materialParams.irisr; float zi=sqrt(max(1.0-ir*ir,0.0))-materialParams.depth*.35; float t=max(p.z-zi,0.0)/max(-vl.z,.2); vec2 q=p.xy+vl.xy*t; float rq=length(q)/ir;
+  vec3 sc=texture(materialParams_sclera,getUV0()).rgb; float g=dot(sc,vec3(.3,.5,.2)); sc=mix(vec3(g),sc,.62)*1.15;
+  float pr=materialParams.pupil; float rr=clamp((rq-pr)/(1.0-pr),0.0,1.0); float tr=mix(.25,.84,rr); vec2 iu=vec2(.5)+normalize(q+1e-5)*tr*.5*vec2(1.0,-1.0);
+  vec3 ic=texture(materialParams_iris,iu).rgb*materialParams.iristint; ic*=mix(1.35,.22,smoothstep(.72,1.0,rq)); ic*=smoothstep(pr-.03,pr+.05,rq);
+  float caustic=1.0+1.1*smoothstep(.2,.95,rq)*clamp(-q.y/ir*.9+.15,0.0,1.0); ic*=caustic;
+  float k=1.0-smoothstep(.90,1.07,R/ir); vec3 c=mix(sc*(1.0-.45*(1.0-smoothstep(1.0,1.22,R/ir))),ic,k);
+  material.baseColor=vec4(c,1.0); material.roughness=mix(.32,.5,k); material.reflectance=mix(.35,.2,k); float lid=smoothstep(.62,.10,p0.y+.25*p0.x*p0.x)*smoothstep(-.75,-.25,p0.y); lid=mix(.35,1.0,lid); material.baseColor.rgb*=lid; material.ambientOcclusion=ao*lid; material.clearCoat=1.0; material.clearCoatRoughness=.02;
+ }
+}

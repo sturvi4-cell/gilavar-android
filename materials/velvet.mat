@@ -1,0 +1,5 @@
+material { name : velvet, shadingModel : cloth, flipUV:false, doubleSided : true, culling:none, multiBounceAmbientOcclusion : true,
+ parameters : [ {type:float3,name:base},{type:float3,name:sheen},{type:sampler2d,name:weave},{type:float,name:tile},{type:float,name:bump},{type:float,name:nap} ], requires : [uv0,color] }
+fragment { void material(inout MaterialInputs material){ vec2 uv=getUV0()*materialParams.tile; vec3 n=texture(materialParams_weave,uv).xyz*2.0-1.0; n.xy*=materialParams.bump; vec3 n2=texture(materialParams_weave,uv*7.0).xyz*2.0-1.0; n.xy+=n2.xy*.35; material.normal=normalize(n); prepareMaterial(material); vec4 c=getColor();
+ float f=1.0-clamp(abs(dot(getWorldNormalVector(),getWorldViewVector())),0.0,1.0); float nap=1.0+materialParams.nap*(n.y+n.x*.5)*2.0;
+ material.baseColor=vec4(materialParams.base*c.rgb*mix(1.0,.55,f),1.0); material.roughness=.62; material.sheenColor=materialParams.sheen*nap*mix(.25,1.0,f*f); material.subsurfaceColor=materialParams.base*.5; material.ambientOcclusion=c.a; } }

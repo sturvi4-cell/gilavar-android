@@ -1,0 +1,9 @@
+material { name : velvet_a, shadingModel : cloth, flipUV:false, doubleSided : true, culling:none, multiBounceAmbientOcclusion : true,
+ parameters : [ {type:float3,name:base},{type:float3,name:sheen},{type:sampler2d,name:weave},{type:float,name:tile},{type:float,name:bump},{type:float,name:nap},{type:sampler2d,name:pca,precision:high},{type:float,name:kn},{type:float,name:rows},{type:"float4[10]",name:co} ], requires : [uv1,uv0,color] }
+vertex { void materialVertex(inout MaterialVertexInputs material){ // the movement: a few shapes, stored in a texture, added up by weight
+ int id=getVertexIndex(); ivec2 b=ivec2(id%1024,id/1024); int h=int(materialParams.rows); int n=int(materialParams.kn); highp vec3 dp=vec3(0.0); vec3 dn=vec3(0.0);
+ for(int k=0;k<n;k++){ highp float c=materialParams.co[k/4][k%4]; dp+=c*texelFetch(materialParams_pca,b+ivec2(0,2*k*h),0).xyz; dn+=c*texelFetch(materialParams_pca,b+ivec2(0,(2*k+1)*h),0).xyz; }
+ material.worldPosition.xyz+=mat3(getWorldFromModelMatrix())*dp; material.worldNormal=material.worldNormal*material.uv1.y+getWorldFromModelNormalMatrix()*dn; } }
+fragment { void material(inout MaterialInputs material){ vec2 uv=getUV0()*materialParams.tile; vec3 n=texture(materialParams_weave,uv).xyz*2.0-1.0; n.xy*=materialParams.bump; vec3 n2=texture(materialParams_weave,uv*7.0).xyz*2.0-1.0; n.xy+=n2.xy*.35; material.normal=normalize(n); prepareMaterial(material); vec4 c=getColor();
+ float f=1.0-clamp(abs(dot(getWorldNormalVector(),getWorldViewVector())),0.0,1.0); float nap=1.0+materialParams.nap*(n.y+n.x*.5)*2.0;
+ material.baseColor=vec4(materialParams.base*c.rgb*mix(1.0,.55,f),1.0); material.roughness=.62; material.sheenColor=materialParams.sheen*nap*mix(.25,1.0,f*f); material.subsurfaceColor=materialParams.base*.5; material.ambientOcclusion=c.a; } }

@@ -1,0 +1,2 @@
+material { name : lash, shadingModel : lit, doubleSided : true, culling:none, parameters:[{type:float3,name:base}] }
+fragment { void material(inout MaterialInputs material){ prepareMaterial(material); material.baseColor=vec4(materialParams.base,1.0); material.roughness=.9; material.reflectance=.05; } }

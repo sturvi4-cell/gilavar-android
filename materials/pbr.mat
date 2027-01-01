@@ -1,0 +1,3 @@
+material { name : pbr, shadingModel : lit, flipUV : false, doubleSided : false, multiBounceAmbientOcclusion : true, specularAntiAliasing : true,
+ parameters : [ {type:float3,name:base},{type:float,name:rough},{type:float,name:metal},{type:float,name:refl},{type:float,name:cc},{type:float3,name:emis} ], requires : [color] }
+fragment { void material(inout MaterialInputs material){ prepareMaterial(material); vec4 c=getColor(); material.baseColor=vec4(materialParams.base*c.rgb,1.0); material.roughness=materialParams.rough; material.metallic=materialParams.metal; material.reflectance=materialParams.refl; material.ambientOcclusion=c.a; material.clearCoat=materialParams.cc; material.clearCoatRoughness=.08; material.emissive=vec4(materialParams.emis,0.0); } }

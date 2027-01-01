@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+def filament = '1.82.0'
+
+android {
+    namespace = 'az.gilavar.app'
+    compileSdk = 37
+    buildToolsVersion = '36.0.0'
+    defaultConfig {
+        applicationId = 'az.gilavar.app'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = '0.1'
+        // arm64 для телефонов, x86_64 для эмулятора
+        ndk { abiFilters 'arm64-v8a', 'x86_64' }
+    }
+    buildTypes {
+        release { minifyEnabled = false }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    // эти файлы уже сжаты или читаются целиком, второй раз жать их незачем
+    androidResources { noCompress += ['tex', 'vat'] }
+    lint { abortOnError = true }
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.google.android.filament:filament-android:$filament"
+}
+
+// Материалы собирает matc той же версии, что и движок: иначе движок их не примет.
+def materials = tasks.register('materials', Exec) {
+    def matc = System.getenv('MATC') ?: 'matc'
+    def source = rootProject.file('materials')
+    def target = file('src/main/assets/room')
+    inputs.dir(source)
+    outputs.files(fileTree(source).matching { include '*.mat' }.files.collect { new File(target, it.name.replace('.mat', '.filamat')) })
+    workingDir = rootProject.projectDir
+    environment 'MATC', matc
+    commandLine 'sh', 'tools/materials.sh', source.path, target.path
+}
+tasks.named('preBuild') { dependsOn materials }

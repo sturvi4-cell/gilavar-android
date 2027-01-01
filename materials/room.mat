@@ -1,0 +1,7 @@
+material { name : room, shadingModel : lit, flipUV:false, doubleSided:true, culling:none, specularAmbientOcclusion : none, specularAntiAliasing:true,
+ parameters : [ {type:float3,name:base},{type:sampler2d,name:color},{type:sampler2d,name:normal},{type:sampler2d,name:orm},{type:float,name:bump},{type:float2,name:tile},{type:float,name:rough},{type:float,name:metal},{type:float,name:refl},{type:float3,name:sheen},{type:float,name:gi},{type:float,name:gray} ], requires : [uv0,custom0], variables:[bk] }
+vertex { void materialVertex(inout MaterialVertexInputs material){ material.bk=mesh_custom0; } }
+fragment { void material(inout MaterialInputs material){ vec2 uv=getUV0()*materialParams.tile; vec3 n=texture(materialParams_normal,uv).xyz*2.0-1.0; n.xy*=materialParams.bump; material.normal=normalize(n); prepareMaterial(material);
+  vec3 c=texture(materialParams_color,uv).rgb; c=mix(c,vec3(dot(c,vec3(.3,.6,.1))),materialParams.gray)*materialParams.base; vec3 o=texture(materialParams_orm,uv).rgb; float m=materialParams.metal*(materialParams.metal<0.0?-o.b:1.0);
+  material.baseColor=vec4(c,1.0); material.roughness=clamp(o.g*materialParams.rough,.06,1.0); material.metallic=m; material.reflectance=materialParams.refl; material.sheenColor=materialParams.sheen; material.sheenRoughness=.35;
+  material.ambientOcclusion=0.0; material.emissive=vec4(c*(1.0-m)*variable_bk.rgb*mix(.45,1.0,o.r)*materialParams.gi,1.0); } }
