@@ -3,7 +3,7 @@ package az.gilavar.app;
 /** Три уровня картинки. Замер проходит по всем трем и показывает, сколько телефон успевает. */
 enum Quality {
     LIGHT("Экономно", 0.45f, true, false, false, 0.5f, 0.75f),
-    NORMAL("Обычно", 0.6f, true, true, false, 0.6f, 1f),
+    NORMAL("Обычно", 0.6f, true, true, false, 0.7f, 1f),
     FULL("Красиво", 0.75f, true, true, true, 1f, 1f);
 
     final String title;
