@@ -251,6 +251,7 @@ public final class MainActivity extends Activity implements Choreographer.FrameC
         if (!ready) return;
         velvet = !velvet;
         room.wear(velvet);
+        Log.i(TAG, "платье: " + (velvet ? "бархат" : "атлас"));
         room.motion.turn();
     }
 

@@ -21,6 +21,7 @@ adb=$sdk/platform-tools/adb
 timeout 300 "$adb" wait-for-device
 timeout 300 bash -c "until [ \"\$($adb shell getprop sys.boot_completed | tr -d '\r')\" = 1 ]; do sleep 3; done"
 "$adb" install -r "$apk"
+"$adb" shell setprop debug.hwui.drawing_enabled 1 # на этом образе обычный интерфейс по умолчанию не рисуется
 shot() { # имя, пауза, дополнительные параметры запуска
   pgrep -f qemu-system > /dev/null || { echo "$1: эмулятор упал"; return; }
   local name=$1 wait=$2; shift 2
@@ -43,7 +44,13 @@ shot satin 3 --ez still true
 shot velvet 3 --ez still true --ez velvet true
 shot face 3 --ez still true --ez face true
 until_=ready
-shot live 40
+shot live 30
+# настоящее касание кнопки «Другое платье», затем замер скорости целиком
+"$adb" shell input tap 120 882; sleep 15
+"$adb" logcat -d -s Gilavar | grep "платье" || echo "касание не дошло"
+until_="bench Оставил"
+shot bench 5 --ez bench true
+"$adb" logcat -d -s Gilavar | grep "bench"
 set -e
 grep -q "Gilavar.*still" "$out/satin.log"
 ! grep -q "FATAL EXCEPTION\|Fatal signal" "$out"/*.log
